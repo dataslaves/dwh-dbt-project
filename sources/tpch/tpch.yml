@@ -1,0 +1,151 @@
+sources:
+  - name: tpch
+    database: tpch
+    schema: sf1
+
+    tables:
+      - name: customer
+        columns:
+          - name: custkey
+            data_type: bigint
+          - name: name
+            data_type: varchar(25)
+          - name: address
+            data_type: varchar(40)
+          - name: nationkey
+            data_type: bigint
+          - name: phone
+            data_type: varchar(15)
+          - name: acctbal
+            data_type: double
+          - name: mktsegment
+            data_type: varchar(10)
+          - name: comment
+            data_type: varchar(117)
+
+      - name: lineitem
+        columns:
+          - name: orderkey
+            data_type: bigint
+          - name: partkey
+            data_type: bigint
+          - name: suppkey
+            data_type: bigint
+          - name: linenumber
+            data_type: integer
+          - name: quantity
+            data_type: double
+          - name: extendedprice
+            data_type: double
+          - name: discount
+            data_type: double
+          - name: tax
+            data_type: double
+          - name: returnflag
+            data_type: varchar(1)
+          - name: linestatus
+            data_type: varchar(1)
+          - name: shipdate
+            data_type: date
+          - name: commitdate
+            data_type: date
+          - name: receiptdate
+            data_type: date
+          - name: shipinstruct
+            data_type: varchar(25)
+          - name: shipmode
+            data_type: varchar(10)
+          - name: comment
+            data_type: varchar(44)
+
+      - name: nation
+        columns:
+          - name: nationkey
+            data_type: bigint
+          - name: name
+            data_type: varchar(25)
+          - name: regionkey
+            data_type: bigint
+          - name: comment
+            data_type: varchar(152)
+
+      - name: region
+        columns:
+          - name: regionkey
+            data_type: bigint
+          - name: name
+            data_type: varchar(25)
+          - name: comment
+            data_type: varchar(152)
+
+      - name: part
+        columns:
+          - name: partkey
+            data_type: bigint
+          - name: name
+            data_type: varchar(55)
+          - name: mfgr
+            data_type: varchar(25)
+          - name: brand
+            data_type: varchar(10)
+          - name: type
+            data_type: varchar(25)
+          - name: size
+            data_type: integer
+          - name: container
+            data_type: varchar(10)
+          - name: retailprice
+            data_type: double
+          - name: comment
+            data_type: varchar(23)
+
+      - name: orders
+        columns:
+          - name: orderkey
+            data_type: bigint
+          - name: custkey
+            data_type: bigint
+          - name: orderstatus
+            data_type: varchar(1)
+          - name: totalprice
+            data_type: double
+          - name: orderdate
+            data_type: date
+          - name: orderpriority
+            data_type: varchar(15)
+          - name: clerk
+            data_type: varchar(15)
+          - name: shippriority
+            data_type: integer
+          - name: comment
+            data_type: varchar(79)
+
+      - name: supplier
+        columns:
+          - name: suppkey
+            data_type: bigint
+          - name: name
+            data_type: varchar(25)
+          - name: address
+            data_type: varchar(40)
+          - name: nationkey
+            data_type: bigint
+          - name: phone
+            data_type: varchar(15)
+          - name: acctbal
+            data_type: double
+          - name: comment
+            data_type: varchar(101)
+
+      - name: partsupp
+        columns:
+          - name: partkey
+            data_type: bigint
+          - name: suppkey
+            data_type: bigint
+          - name: availqty
+            data_type: integer
+          - name: supplycost
+            data_type: double
+          - name: comment
+            data_type: varchar(199)

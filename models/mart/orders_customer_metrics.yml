@@ -1,0 +1,47 @@
+models:
+  - name: orders_customer_metrics
+    description: "Aggregated metrics per customer including order counts, sales, and monthly breakdowns by order status."
+    columns:
+      - name: custkey
+        description: "Unique identifier of the customer"
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        description: "Name of the customer"
+      - name: mktsegment
+        description: "Market segment of the customer"
+      - name: nation_name
+        description: "Customer's nation name"
+      - name: region_name
+        description: "Customer's region name"
+      - name: first_order_date
+        description: "Date of the customer's first order"
+      - name: last_order_date
+        description: "Date of the customer's last order"
+      - name: orders_count
+        description: "Total number of orders per customer"
+      - name: lineitems_count
+        description: "Total number of line items per customer"
+      - name: total_quantity
+        description: "Total quantity of items ordered by the customer"
+      - name: gross_sales
+        description: "Sum of gross amounts before discount and tax"
+      - name: total_discount
+        description: "Total discount amount applied"
+      - name: total_tax
+        description: "Total tax amount applied"
+      - name: net_sales_excl_tax
+        description: "Total net sales excluding tax"
+      - name: net_sales_incl_tax
+        description: "Total net sales including tax"
+      - name: avg_order_totalprice
+        description: "Average total price per order"
+      - name: orderstatus
+        description: "Order status for monthly breakdown"
+      - name: order_month
+        description: "Month of the order for aggregation"
+      - name: net_sales_incl_tax_month
+        description: "Net sales including tax for the given month"
+      - name: orders_count_month
+        description: "Number of orders for the given month"
