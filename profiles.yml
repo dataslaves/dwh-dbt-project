@@ -1,0 +1,14 @@
+dbt_project:
+  target: stg
+  outputs:
+    stg:
+      type: trino
+      method: basic
+      user: "{{ env_var('DBT_USERNAME') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_PASSWORD') }}"
+      host: "localhost"
+      port: 8080
+      database: dwh
+      schema: stg
+      threads: 6
+      cert: true

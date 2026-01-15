@@ -14,5 +14,4 @@ target/
 packages/
 logs/
 .user.yml
-profiles.yml
 package-lock.yml
