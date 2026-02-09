@@ -1,47 +1,167 @@
+
 models:
   - name: orders_customer_metrics
-    description: "Aggregated metrics per customer including order counts, sales, and monthly breakdowns by order status."
+    group: group1
+    description: >
+      Aggregated metrics per customer including order counts, sales,
+      and monthly breakdowns by order status.
+
+    config:
+      alias: orders_customer_metrics
+  
+      meta:
+        owner: admin
+        maturity: prod
+
+      tags:
+          - customers
+          - metrics
+          - orders
+
+      elementary:
+        timestamp_column: order_month
+
+      materialized: incremental
+      incremental_strategy: merge
+      on_schema_change: append_new_columns
+      unique_key:
+        - custkey
+        - order_month
+        - orderstatus
+
+      contract:
+        enforced: true
+
     columns:
       - name: custkey
-        description: "Unique identifier of the customer"
-        tests:
+        description: Unique identifier of the customer
+        data_type: bigint
+        config:
+          meta:
+            contains_pii: true
+          tags:
+            - primary_key
+        data_tests:
           - not_null
-          - unique
+
       - name: customer_name
-        description: "Name of the customer"
+        description: Name of the customer
+        data_type: varchar
+
       - name: mktsegment
-        description: "Market segment of the customer"
+        description: Market segment of the customer
+        data_type: varchar
+
       - name: nation_name
-        description: "Customer's nation name"
+        description: Customer's nation name
+        data_type: varchar
+
       - name: region_name
-        description: "Customer's region name"
+        description: Customer's region name
+        data_type: varchar
+
       - name: first_order_date
-        description: "Date of the customer's first order"
+        description: Date of the customer's first order
+        data_type: date
+
       - name: last_order_date
-        description: "Date of the customer's last order"
+        description: Date of the customer's last order
+        data_type: date
+
       - name: orders_count
-        description: "Total number of orders per customer"
+        description: Total number of orders per customer
+        data_type: bigint
+        data_tests:
+          - elementary.column_anomalies:
+              config:
+                tags: [data_health]
+                severity: warn
+
       - name: lineitems_count
-        description: "Total number of line items per customer"
+        description: Total number of line items per customer
+        data_type: bigint
+
       - name: total_quantity
-        description: "Total quantity of items ordered by the customer"
+        description: Total quantity of items ordered by the customer
+        data_type: double
+        data_tests:
+          - elementary.column_anomalies:
+              config:
+                tags: [data_health]
+                severity: warn
+
       - name: gross_sales
-        description: "Sum of gross amounts before discount and tax"
+        description: Sum of gross amounts before discount and tax
+        data_type: double
+        data_tests:
+          - elementary.column_anomalies:
+              config:
+                tags: [data_health]
+                severity: warn
+
       - name: total_discount
-        description: "Total discount amount applied"
+        description: Total discount amount applied
+        data_type: double
+
       - name: total_tax
-        description: "Total tax amount applied"
+        description: Total tax amount applied
+        data_type: double
+
       - name: net_sales_excl_tax
-        description: "Total net sales excluding tax"
+        description: Total net sales excluding tax
+        data_type: double
+
       - name: net_sales_incl_tax
-        description: "Total net sales including tax"
+        description: Total net sales including tax
+        data_type: double
+        data_tests:
+          - elementary.column_anomalies:
+              config:
+                tags: [data_health]
+                severity: warn
+
       - name: avg_order_totalprice
-        description: "Average total price per order"
+        description: Average total price per order
+        data_type: double
+
       - name: orderstatus
-        description: "Order status for monthly breakdown"
+        description: Order status for monthly breakdown
+        data_type: varchar
+        data_tests:
+          - not_null
+
       - name: order_month
-        description: "Month of the order for aggregation"
+        description: Month of the order for aggregation
+        data_type: date
+        data_tests:
+          - not_null
+
       - name: net_sales_incl_tax_month
-        description: "Net sales including tax for the given month"
+        description: Net sales including tax for the given month
+        data_type: double
+        data_tests:
+          - elementary.column_anomalies:
+              config:
+                tags: [data_health]
+                severity: warn
+
       - name: orders_count_month
-        description: "Number of orders for the given month"
+        description: Number of orders for the given month
+        data_type: bigint
+        data_tests:
+          - elementary.column_anomalies:
+              config:
+                tags: [data_health]
+                severity: warn
+
+    data_tests:
+      - elementary.volume_anomalies:
+          config:
+            tags: [data_health]
+            severity: warn
+      - elementary.freshness_anomalies:
+          config:
+            tags: [data_health]
+            severity: warn
+          arguments:
+            timestamp_column: order_month

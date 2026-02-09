@@ -10,8 +10,11 @@ __pycache__/
 
 
 .dbt/
+.cache/
+edr_target/
 target/
 packages/
+reports/
 logs/
 .user.yml
 package-lock.yml

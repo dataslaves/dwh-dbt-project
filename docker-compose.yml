@@ -1,0 +1,72 @@
+services:
+  dbt-docs:
+    build: .
+    image: dwh-dbt-python:local
+    working_dir: /workspace
+    env_file:
+      - .env
+    ports:
+      - "${DBT_DOCS_PORT:-6130}:8080"
+    volumes:
+      - ./:/workspace
+      - dbt-target:/workspace/target
+      - dbt-reports:/workspace/reports
+      - dbt-cache:/workspace/.cache
+    networks:
+      - metalake
+    command: >-
+      sh -c "
+      mkdir -p .cache/packages && \
+      dbt deps && \
+      dbt docs generate --profile elementary --target default && \
+      python -m http.server 8080 -d target
+      "
+
+  elementary-report:
+    image: dwh-dbt-python:local
+    working_dir: /workspace
+    env_file:
+      - .env
+    environment:
+      DBT_PROFILES_DIR: /workspace
+      DBT_PROJECT_DIR: /workspace
+    depends_on:
+      - dbt-docs
+    volumes:
+      - ./:/workspace
+      - dbt-target:/workspace/target
+      - dbt-reports:/workspace/reports
+      - dbt-cache:/workspace/.cache
+    networks:
+      - metalake
+    command: >-
+      sh -c "
+      edr monitor report --file-path /workspace/reports/elementary_report.html
+      "
+
+  elementary-ui:
+    image: dwh-dbt-python:local
+    working_dir: /workspace
+    env_file:
+      - .env
+    depends_on:
+      - elementary-report
+    ports:
+      - "${DBT_ELEMENTARY_PORT:-6140}:8080"
+    volumes:
+      - ./:/workspace
+      - dbt-reports:/workspace/reports
+    networks:
+      - metalake
+    command: >-
+      python -m http.server 8080 -d /workspace/reports
+
+networks:
+  metalake:
+    external: true
+    name: dwh-platform-net
+
+volumes:
+  dbt-target:
+  dbt-reports:
+  dbt-cache:

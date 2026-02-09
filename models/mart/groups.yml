@@ -1,0 +1,8 @@
+groups:
+  - name: group1
+    owner:
+      email: finance@jaffleshop.com
+
+  - name: group2
+    owner:
+      email: hr@jaffleshop.com

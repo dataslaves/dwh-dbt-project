@@ -5,10 +5,22 @@ dbt_project:
       type: trino
       method: basic
       user: "{{ env_var('DBT_USERNAME') }}"
-      password: "{{ env_var('DBT_ENV_SECRET_PASSWORD') }}"
-      host: "localhost"
-      port: 8080
-      database: dwh
-      schema: stg
-      threads: 6
-      cert: true
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      host: "{{ env_var('DBT_HOST') or 'localhost' }}"
+      port: "{{ (env_var('DBT_PORT') or '6100') | int }}"
+      database: "{{ env_var('DBT_DATABASE') or 'dwh' }}"
+      schema: "{{ env_var('DBT_SCHEMA') or 'stg' }}"
+      threads: "{{ (env_var('DBT_THREADS') or '1') | int }}"
+
+elementary:
+  outputs:
+    default:
+      type: trino
+      method: basic
+      user: "{{ env_var('DBT_USERNAME') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      host: "{{ env_var('DBT_HOST_ELEMENTARY') or 'cedrus' }}"
+      port: "{{ (env_var('DBT_PORT_ELEMENTARY') or '8800') | int }}"
+      database: "{{ env_var('DBT_DATABASE') or 'dwh' }}"
+      schema: "{{ env_var('DBT_SCHEMA_ELEMENTARY') or 'stg_elementary' }}"
+      threads: "{{ (env_var('DBT_THREADS') or '1') | int }}"

@@ -20,12 +20,14 @@ clean-targets:
   - ".cache/packages"
 
 vars:
-  bucket_name: dwh
+  bucket_name: "{{ env_var('DBT_DATABASE') or 'dwh' }}"
 
 models:
+  elementary:
+    +schema: elementary
+
   dbt_project:
     +on_table_exists: drop
-
     mart:
       +materialized: table
       +tags: ["mart"]
