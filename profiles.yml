@@ -11,6 +11,7 @@ dbt_project:
       database: "{{ env_var('DBT_DATABASE') or 'dwh' }}"
       schema: "{{ env_var('DBT_SCHEMA') or 'stg' }}"
       threads: "{{ (env_var('DBT_THREADS') or '1') | int }}"
+      cert: true
 
 elementary:
   outputs:
@@ -24,3 +25,4 @@ elementary:
       database: "{{ env_var('DBT_DATABASE') or 'dwh' }}"
       schema: "{{ env_var('DBT_SCHEMA_ELEMENTARY') or 'stg_elementary' }}"
       threads: "{{ (env_var('DBT_THREADS') or '1') | int }}"
+      cert: true
